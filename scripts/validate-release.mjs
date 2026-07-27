@@ -66,6 +66,9 @@ if (fs.existsSync(path.join(root, 'index.html'))) {
   for (const value of requiredPublicCopy) {
     if (!html.includes(value)) errors.push(`HTML缺少公开版文案: ${value}`);
   }
+  if (!/\.controls button\{[^}]*white-space:nowrap/.test(html)) {
+    errors.push('移动端控制按钮必须禁止文字换行');
+  }
 }
 
 if (errors.length) {

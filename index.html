@@ -45,7 +45,7 @@ body{touch-action:pan-y}
 .slide-table th{background:#1a1a1a;color:var(--accent);padding:.65rem .8rem;text-align:left;border-bottom:2px solid var(--accent)}
 .slide-table td{padding:.55rem .8rem;border-bottom:1px solid #222;text-align:left}
 .controls{position:fixed;z-index:10;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;background:#111d;border:1px solid #333;border-radius:999px;padding:.35rem .55rem;backdrop-filter:blur(8px)}
-.controls button{border:0;background:transparent;color:#ddd;cursor:pointer;padding:.35rem .65rem;font-size:.9rem}
+.controls button{border:0;background:transparent;color:#ddd;cursor:pointer;padding:.35rem .65rem;font-size:.9rem;white-space:nowrap}
 .controls button:hover,.controls button:focus-visible{color:var(--accent)}
 .page-num{min-width:72px;text-align:center;color:#aaa;font-size:.78rem}
 .copyright{position:fixed;z-index:9;right:14px;bottom:14px;color:#666;font-size:.68rem}
@@ -56,7 +56,9 @@ body{touch-action:pan-y}
   .hcard{padding:.7rem}.hcard-body{line-height:1.4}
   .slide-table{font-size:.64rem}.slide-table th,.slide-table td{padding:.38rem .3rem}
   .help,.copyright{display:none}
-  .controls button{padding:.38rem .55rem}
+  .controls{width:calc(100vw - 20px);justify-content:center;gap:.15rem}
+  .controls button{padding:.38rem .45rem;font-size:.78rem}
+  .page-num{min-width:54px}
 }
 </style>
 </head>
