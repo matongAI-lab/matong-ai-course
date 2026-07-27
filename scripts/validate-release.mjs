@@ -40,6 +40,16 @@ const requiredPublicCopy = [
   '重要任务不要直接接受第一轮回复',
   '仅限个人免费学习，禁止商业使用',
 ];
+const followGateStrings = [
+  'follow-gate',
+  'follow-confirm',
+  'wechat-dock',
+  'qr-lightbox',
+  'matongAiFollowConfirmed',
+  '我已关注，开始学习',
+  '静态网页无法验证关注状态',
+  'assets/wechat-qr.jpg',
+];
 
 const errors = [];
 for (const file of requiredFiles) {
@@ -48,6 +58,8 @@ for (const file of requiredFiles) {
 for (const file of forbiddenTrackedNames) {
   if (fs.existsSync(path.join(root, file))) errors.push(`公开仓库包含私有文件: ${file}`);
 }
+const qrPath = path.join(root, 'assets', 'wechat-qr.jpg');
+if (!fs.existsSync(qrPath)) errors.push('缺少公众号二维码: assets/wechat-qr.jpg');
 
 if (fs.existsSync(path.join(root, 'index.html'))) {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -65,6 +77,9 @@ if (fs.existsSync(path.join(root, 'index.html'))) {
   }
   for (const value of requiredPublicCopy) {
     if (!html.includes(value)) errors.push(`HTML缺少公开版文案: ${value}`);
+  }
+  for (const value of followGateStrings) {
+    if (!html.includes(value)) errors.push(`HTML缺少公众号入口: ${value}`);
   }
   if (!/\.controls button\{[^}]*white-space:nowrap/.test(html)) {
     errors.push('移动端控制按钮必须禁止文字换行');
