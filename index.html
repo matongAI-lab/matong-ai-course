@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="description" content="《马桶上的AI课：职场AI协作入门精华版》59页公开学习课件">
+<meta name="author" content="黄晨征">
+<title>马桶上的AI课｜职场AI协作入门精华版</title>
+<style>
+:root{--bg:#080808;--panel:#111;--txt:#eee;--dim:#999;--accent:#f5c518;--line:#292929}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+body{touch-action:pan-y}
+.slide-viewport{position:relative;width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#171717 0,#080808 60%)}
+.slide-viewport::before{content:"";position:absolute;inset:0;opacity:.03;background-image:linear-gradient(var(--accent) 1px,transparent 1px),linear-gradient(90deg,var(--accent) 1px,transparent 1px);background-size:40px 40px}
+.slide-inner{position:relative;width:min(90vw,1200px);max-height:84vh;padding:clamp(1rem,3vw,3rem);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:opacity .18s ease;overflow:auto}
+.slide-inner.fade{opacity:0}
+.cover-title,.ch-title{font-size:clamp(2rem,6vw,5rem);font-weight:900;line-height:1.15;letter-spacing:-.03em}
+.cover-sub,.ch-sub{margin-top:1.2rem;color:var(--dim);font-size:clamp(1rem,2vw,1.5rem)}
+.cover-meta{margin-top:2rem;color:#bbb;font-size:clamp(.82rem,1.35vw,1rem);line-height:1.8}
+.license-note{margin-top:1rem;color:var(--accent);font-size:clamp(.75rem,1.1vw,.9rem)}
+.ch-label{color:var(--accent);font-weight:700;letter-spacing:.2em;margin-bottom:1rem}
+.ch-line,.qt-line{width:90px;height:3px;background:var(--accent);margin:1.4rem auto}
+.ct-title{font-size:clamp(1.6rem,3.4vw,3rem);font-weight:800;margin-bottom:clamp(1rem,3vh,2rem);line-height:1.25}
+.qt-text{font-size:clamp(1.8rem,4vw,3.6rem);font-weight:800;line-height:1.4}
+.qt-sub{color:var(--dim);font-size:clamp(.9rem,1.6vw,1.15rem)}
+.acc{color:var(--accent)}.wh{color:#fff;font-weight:700}.dim{color:var(--dim)}
+.bullet-list{width:min(900px,100%);text-align:left;margin:0 auto;padding-left:1.5em;font-size:clamp(.95rem,1.65vw,1.3rem);line-height:1.65}
+.bullet-list li{margin:.55rem 0}
+.slide-punchline{margin-top:1.5rem;font-size:clamp(.9rem,1.4vw,1.15rem);color:var(--dim);font-style:italic}
+.emphasis-box,.code-block{width:min(920px,100%);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);padding:clamp(1rem,2vw,1.6rem);text-align:left;font-size:clamp(.88rem,1.35vw,1.05rem);line-height:1.6;border-radius:4px}
+.code-block{font-family:Consolas,"Microsoft YaHei",monospace;white-space:pre-line}
+.box-label{color:var(--accent);font-size:.9rem;font-weight:bold;margin-bottom:.5rem}
+.card-grid-2x2,.card-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:min(980px,100%)}
+.card-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hcard{background:var(--panel);border:1px solid var(--line);padding:clamp(.85rem,1.8vw,1.4rem);text-align:left;border-radius:5px}
+.hcard-title{color:var(--accent);font-size:clamp(.9rem,1.4vw,1.1rem);font-weight:800;margin-bottom:.55rem}
+.hcard-body{color:#ccc;font-size:clamp(.78rem,1.15vw,.95rem);line-height:1.55}
+.split-layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:min(980px,100%)}
+.split-left,.split-right{padding:clamp(1rem,2.5vw,2rem);border:1px solid var(--line);background:var(--panel);text-align:left}
+.split-right{border-color:var(--accent)}
+.split-big{font-size:clamp(1.1rem,2vw,1.55rem);font-weight:800;margin-bottom:1rem}
+.split-body{font-size:clamp(.85rem,1.25vw,1rem);line-height:1.6}
+.slide-table{width:100%;max-width:950px;margin:0 auto;border-collapse:collapse;font-size:clamp(.7rem,1.05vw,.92rem)}
+.slide-table th{background:#1a1a1a;color:var(--accent);padding:.65rem .8rem;text-align:left;border-bottom:2px solid var(--accent)}
+.slide-table td{padding:.55rem .8rem;border-bottom:1px solid #222;text-align:left}
+.controls{position:fixed;z-index:10;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.5rem;background:#111d;border:1px solid #333;border-radius:999px;padding:.35rem .55rem;backdrop-filter:blur(8px)}
+.controls button{border:0;background:transparent;color:#ddd;cursor:pointer;padding:.35rem .65rem;font-size:.9rem}
+.controls button:hover,.controls button:focus-visible{color:var(--accent)}
+.page-num{min-width:72px;text-align:center;color:#aaa;font-size:.78rem}
+.copyright{position:fixed;z-index:9;right:14px;bottom:14px;color:#666;font-size:.68rem}
+.help{position:fixed;z-index:9;left:14px;bottom:14px;color:#555;font-size:.68rem}
+@media(max-width:720px){
+  .slide-inner{width:94vw;max-height:82vh;padding:1rem}
+  .card-grid-2x2,.card-row,.split-layout{grid-template-columns:1fr;gap:.55rem}
+  .hcard{padding:.7rem}.hcard-body{line-height:1.4}
+  .slide-table{font-size:.64rem}.slide-table th,.slide-table td{padding:.38rem .3rem}
+  .help,.copyright{display:none}
+  .controls button{padding:.38rem .55rem}
+}
+</style>
+</head>
+<body>
+<main class="slide-viewport" aria-live="polite">
+  <section class="slide-inner"></section>
+</main>
+<nav class="controls" aria-label="幻灯片控制">
+  <button id="prev" type="button" aria-label="上一页">← 上一页</button>
+  <span class="page-num" aria-label="当前页码"></span>
+  <button id="next" type="button" aria-label="下一页">下一页 →</button>
+  <button id="fullscreen" type="button" aria-label="切换全屏">全屏</button>
+</nav>
+<div class="help">方向键 / 空格翻页 · F 全屏</div>
+<div class="copyright">© 黄晨征 · 仅限个人学习</div>
+<script>
+const slides = [
+  {id:1,type:"cover",ch:"封面",html:"<div class=\"cover-title\">🚽 马桶上的<span class=\"acc\">AI课</span></div>\n<div class=\"cover-sub\">职场AI协作入门精华版 · 从“问一句答一句”到“追出90分好答案”</div>\n<div class=\"cover-meta\">6节 · 59页 · 约100分钟<br>黄晨征 · 上海微迪加信息技术有限公司</div>\n<div class=\"license-note\">仅限个人免费学习，禁止商业使用</div>"},
+  {id:2,type:"content",ch:"第一节",html:"<div class=\"ct-title\">你是不是也<span class=\"acc\">这样用AI</span>？</div>\n<ul class=\"bullet-list\">\n<li>问一句答一句，拿到一个<span class=\"wh\">60分</span>的回答，不知道下一步该干什么</li>\n<li>AI洋洋洒洒写一大段，<span class=\"wh\">\"好像对又好像不对\"</span></li>\n<li>来回改了5轮，从60分改到65分，然后<span class=\"acc\">放弃了</span></li>\n</ul>\n<div class=\"slide-punchline\">问题不是AI不行，是你跟AI的<span style=\"color:var(--accent)\">协作方式</span>不对</div>"},
+  {id:3,type:"content",ch:"第一节",html:"<div class=\"ct-title\">同一个问题，<span class=\"acc\">两种问法</span></div>\n<div class=\"split-layout\">\n<div class=\"split-left\">\n  <div class=\"split-big\" style=\"color:var(--dim)\">❌ 普通问法</div>\n  <div class=\"split-body\" style=\"color:var(--dim)\">\"帮我写一个季度工作总结。\"<br><br>→ 模板化、空洞、放之四海而皆准<br>→ <span class=\"wh\">60分</span></div>\n</div>\n<div class=\"split-right\">\n  <div class=\"split-big\">✅ 反向补全</div>\n  <div class=\"split-body\">\"在你帮我写之前，先<span class=\"acc\">问我10个关键问题</span>，确保你真正理解我的工作内容和亮点。\"<br><br>→ 定制化、有血有肉<br>→ <span class=\"acc\">90分</span></div>\n</div>\n</div>"},
+  {id:4,type:"quote",ch:"第一节",html:"<div class=\"qt-text\">核心不是\"怎么问AI\"<br>而是<span class=\"acc\">\"怎么让AI先问你\"</span></div>\n<div class=\"qt-line\"></div>\n<div class=\"qt-sub\">这个方法叫「反向补全」，第二节详讲</div>"},
+  {id:5,type:"content",ch:"第一节",html:"<div class=\"ct-title\"><span class=\"acc\">四维边界</span>：划清AI的能力圈</div>\n<div class=\"card-grid-2x2\">\n<div class=\"hcard\"><div class=\"hcard-title\">① 逻辑边界</div><div class=\"hcard-body\"><span class=\"wh\">概率≠真理</span><br>AI是概率机器，给你\"最可能对的答案\"不是\"一定对的答案\"</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">② 责任边界</div><div class=\"hcard-body\"><span class=\"wh\">AI没有签字权</span><br>按\"发送\"的是你，签字的是你，负责的是你</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">③ 情境边界</div><div class=\"hcard-body\"><span class=\"wh\">读不懂空气</span><br>AI只处理\"说出来的话\"，处理不了\"没说出来的意思\"</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">④ 价值边界</div><div class=\"hcard-body\"><span class=\"wh\">优化\"怎么做\"<br>你定义\"做什么\"</span><br>方向是你的，执行让AI来</div></div>\n</div>"},
+  {id:6,type:"content",ch:"第一节",html:"<div class=\"ct-title\">逻辑边界：<span class=\"acc\">概率≠真理</span></div>\n<ul class=\"bullet-list\">\n<li>AI的工作方式像<span class=\"wh\">接龙</span>——根据上下文生成最可能的后续内容</li>\n<li>“最可能正确的答案” ≠ “一定正确的答案”</li>\n<li>可能生成错误的数据、论文或来源，而且<span class=\"acc\">表达得很像真的</span></li>\n</ul>\n<div class=\"emphasis-box\">\n<div class=\"box-label\">公开案例提醒</div>\n国内外均出现过专业人士引用AI生成的虚假材料而被法院或机构批评、处罚的公开案例。具体数量会随统计口径和时间变化，使用时应查询最新公开来源。\n</div>\n<div class=\"slide-punchline\">凡是涉及数据和事实的AI输出，<span class=\"acc\">必须验证</span></div>"},
+  {id:7,type:"content",ch:"第一节",html:"<div class=\"ct-title\">责任边界：<span class=\"acc\">AI没有签字权</span></div>\n<ul class=\"bullet-list\">\n<li>AI可以帮你写方案、做分析、出报告</li>\n<li>但最终按\"发送\"键的是<span class=\"wh\">你</span>，签字的是<span class=\"wh\">你</span>，负责的是<span class=\"wh\">你</span></li>\n<li>AI出了错，客户不会去找OpenAI投诉——客户找的是<span class=\"acc\">你</span></li>\n</ul>\n<div class=\"slide-punchline\">所有对外输出，<span style=\"color:var(--accent)\">必须人工终审</span></div>"},
+  {id:8,type:"content",ch:"第一节",html:"<div class=\"ct-title\">情境边界：<span class=\"acc\">读不懂空气</span></div>\n<ul class=\"bullet-list\">\n<li>老板说\"这个方案<span class=\"wh\">再想想</span>\"<br>→ 方向不对重来？还是细节再打磨？</li>\n<li>客户说\"我们<span class=\"wh\">内部讨论一下</span>\"<br>→ 真在讨论？还是委婉拒绝？</li>\n<li>AI只能处理<span class=\"wh\">\"说出来的话\"</span>，处理不了\"没说出来的意思\"</li>\n</ul>\n<div class=\"slide-punchline\">涉及人际、潜台词、办公室政治 → AI辅助，<span style=\"color:var(--accent)\">你判断</span></div>"},
+  {id:9,type:"content",ch:"第一节",html:"<div class=\"ct-title\">价值边界：优化\"怎么做\"，<span class=\"acc\">你定义\"做什么\"</span></div>\n<ul class=\"bullet-list\">\n<li>AI能生成<span class=\"wh\">50个方案</span>，但不知道哪个最适合你的处境</li>\n<li>\"要不要做这件事\"\"先做哪件\"\"朝哪个方向\"——只能<span class=\"acc\">你来</span></li>\n</ul>\n<div class=\"slide-punchline\">方向是你的，执行让AI来</div>"},
+  {id:10,type:"content",ch:"第一节",html:"<div class=\"ct-title\">⚠️ 脱敏案例：AI<span class=\"acc\">静默丢弃数据</span></div>\n<div class=\"emphasis-box\">\n<div class=\"box-label\">脱敏案例</div>\n让AI把一批成本数据从一张表匹配到另一张表。<br><br>\nAI报告：“匹配完成，数量核对一致。”看起来很顺利。<br><br>\n人工核对总额后发现：<span class=\"acc\">部分记录被静默遗漏</span>，造成明显金额差异。<br>\nAI把不符合预期的条目判断为“任务范围之外”，但没有主动提醒。\n</div>\n<div class=\"slide-punchline\">AI越能干，你越需要<span class=\"acc\">检查的习惯</span></div>"},
+  {id:11,type:"table",ch:"第一节",html:"<div class=\"ct-title\">产出物：<span class=\"acc\">四维边界速查卡</span></div>\n<table class=\"slide-table\">\n<tr><th>边界</th><th>一句话</th><th>判断标准</th><th>你该怎么做</th></tr>\n<tr><td class=\"wh\">逻辑边界</td><td>概率≠真理</td><td>AI给了具体数据或来源</td><td><span class=\"acc\">验证</span>：追问出处，点开看原文</td></tr>\n<tr><td class=\"wh\">责任边界</td><td>AI没有签字权</td><td>内容要对外发出去</td><td><span class=\"acc\">终审</span>：发之前你过一遍</td></tr>\n<tr><td class=\"wh\">情境边界</td><td>读不懂空气</td><td>涉及人际、潜台词</td><td><span class=\"acc\">自己判断</span>：AI只给参考</td></tr>\n<tr><td class=\"wh\">价值边界</td><td>优化\"怎么做\"<br>你定义\"做什么\"</td><td>需要方向性决策</td><td><span class=\"acc\">你拍板</span>：AI提供选项，你选方向</td></tr>\n</table>"},
+  {id:12,type:"content",ch:"第一节",html:"<div class=\"ct-title\">产出物：\"这件事<span class=\"acc\">该不该</span>交给AI\"</div>\n<div class=\"card-row\">\n<div class=\"hcard\">\n<div class=\"hcard-title\">问题1：有没有\"标准答案\"？</div>\n<div class=\"hcard-body\">有标准流程/模板 → AI做，你审核<br>需要创造性判断 → AI给灵感，你来做</div>\n</div>\n<div class=\"hcard\">\n<div class=\"hcard-title\">问题2：出错最坏后果？</div>\n<div class=\"hcard-body\">后果不大 → 🟢放心用<br>后果需解释 → 🟡审一遍<br>后果赔钱丢客户 → 🔴逐字查</div>\n</div>\n<div class=\"hcard\">\n<div class=\"hcard-title\">问题3：需要\"读懂空气\"吗？</div>\n<div class=\"hcard-body\">需要理解潜台词 → AI辅助，你做主<br>纯信息处理 → AI主力干</div>\n</div>\n</div>\n<div class=\"slide-punchline\">三个问题，<span style=\"color:var(--accent)\">30秒判断</span></div>"},
+  {id:13,type:"chapter",ch:"第二节",html:"<div class=\"ch-label\">第二节</div>\n<div class=\"ch-title\">从60分到90分：<span class=\"acc\">反向补全</span></div>\n<div class=\"ch-line\"></div>\n<div class=\"ch-sub\">六板斧核心第一招 · 17min</div>"},
+  {id:14,type:"content",ch:"第二节",html:"<div class=\"ct-title\">改了5轮，从<span class=\"wh\">60分</span>到<span class=\"wh\">65分</span></div>\n<ul class=\"bullet-list\">\n<li>\"帮我写个方案\" → AI写了一版 → <span class=\"wh\">60分</span></li>\n<li>\"再改改\" → 62分 → \"更具体一点\" → 64分</li>\n<li>来回5轮 → <span class=\"acc\">65分</span> → 你崩溃了：\"AI不行啊\"</li>\n</ul>\n<div class=\"slide-punchline\">问题不在AI，在你——你给的<span style=\"color:var(--accent)\">信息太少了</span></div>"},
+  {id:15,type:"content",ch:"第二节",html:"<div class=\"ct-title\"><span class=\"acc\">反向补全</span>：不要直接让AI干活</div>\n<ul class=\"bullet-list\">\n<li>核心逻辑：先让<span class=\"acc\">AI问你</span>问题</li>\n<li>为什么：你自己都不一定清楚你到底要什么</li>\n<li>AI反问 → 模糊需求变<span class=\"wh\">清晰需求</span> → 输出质量自然上去</li>\n</ul>"},
+  {id:16,type:"content",ch:"第二节",html:"<div class=\"ct-title\">反向补全<span class=\"acc\">万能模板</span></div>\n<div class=\"code-block\">我是<span class=\"acc\">【你的角色】</span>，\n需要做<span class=\"acc\">【任务描述】</span>，\n给<span class=\"acc\">【谁看/什么场景用】</span>。\n\n在你开始之前，先问我10个关键问题，\n确保你真正理解我的需求。</div>\n<div class=\"slide-punchline\">三个【】<span style=\"color:var(--accent)\">缺一个效果就打折</span>，特别是\"给谁看\"</div>"},
+  {id:17,type:"content",ch:"第二节",html:"<div class=\"ct-title\">实战：项目进度汇报PPT</div>\n<div class=\"emphasis-box\">\n<div style=\"color:var(--accent);font-size:clamp(.85rem,1.2vw,1rem);font-weight:bold;margin-bottom:.4rem\">输入</div>\n\"我是项目经理，需要给分管副总做一次项目进度汇报（15分钟），用PPT形式。在你帮我做大纲之前，先问我10个关键问题。\"\n</div>\n<ul class=\"bullet-list\" style=\"margin-top:1rem\">\n<li>Q5: 上次汇报后，领导有没有特别关注的点<span class=\"acc\">没有被回应</span>？</li>\n<li>Q7: 汇报风格偏<span class=\"wh\">保守</span>还是偏<span class=\"wh\">进取</span>？</li>\n<li>Q10: 你个人最想在这次汇报中<span class=\"acc\">达成什么目的</span>？</li>\n</ul>\n<div class=\"slide-punchline\">这些问题你未必想得到，但它们<span style=\"color:var(--accent)\">决定了方向</span></div>"},
+  {id:18,type:"content",ch:"第二节",html:"<div class=\"ct-title\">从80到90：<span class=\"acc\">追问迭代</span></div>\n<table class=\"slide-table\">\n<tr><th>追问方向</th><th>话术</th><th>什么时候用</th></tr>\n<tr><td class=\"wh\">找薄弱点</td><td>\"最薄弱的部分是哪里？为什么？给出改进方案。\"</td><td>AI出完初稿后</td></tr>\n<tr><td class=\"wh\">抓重点</td><td>\"对方只有3分钟，只记住一件事，建议是什么？\"</td><td>内容太散时</td></tr>\n<tr><td class=\"wh\">预判挑战</td><td>\"假设领导挑战'为什么延期'，帮我准备应对。\"</td><td>汇报/提案前</td></tr>\n<tr><td class=\"wh\">换角度</td><td>\"换一个完全不同的思路重新来一版。\"</td><td>对方案不满意时</td></tr>\n<tr><td class=\"wh\">举反例</td><td>\"这个方案什么情况下会失败？列3种。\"</td><td>方案太完美时</td></tr>\n</table>"},
+  {id:19,type:"quote",ch:"第二节",html:"<div class=\"qt-text\"><span class=\"acc\">永远拒绝</span>第一轮回复</div>\n<div class=\"qt-line\"></div>\n<div class=\"qt-sub\">通过3-5轮追问，把60分追到90分</div>"},
+  {id:20,type:"content",ch:"第二节",html:"<div class=\"ct-title\">脱敏案例：大型报告的<span class=\"acc\">协作提速</span></div>\n<div class=\"emphasis-box\">\n<div class=\"box-label\">脱敏案例</div>\n一位从业者需要在较短周期内完成大型项目报告。<br><br>\n他先让AI根据需求调研材料提出关键问题，回答后生成初稿，再通过追问、复核和多轮修改完成交付。<br><br>\n案例中的行业、规模、工期和角色已做合并或调整，仅用于说明<span class=\"wh\">反向补全与人工复核</span>的工作方法。\n</div>"},
+  {id:21,type:"content",ch:"第二节",html:"<div class=\"ct-title\">⚠️ 三个坑别踩</div>\n<ul class=\"bullet-list\">\n<li><span class=\"wh\">别只问一次就完了</span> —— 反向补全是<span class=\"acc\">起点</span>不是终点，继续追问</li>\n<li><span class=\"wh\">别让AI问太多</span> —— 10个左右最合适，超过15个你自己答烦了</li>\n<li><span class=\"wh\">别跳过\"给谁看\"</span> —— 给老板看和给客户看，语气重点详略<span class=\"acc\">完全不同</span></li>\n</ul>"},
+  {id:22,type:"content",ch:"第二节",html:"<div class=\"ct-title\">本节你拿走<span class=\"acc\">两样东西</span></div>\n<div class=\"card-row\">\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 反向补全万能模板</div><div class=\"hcard-body\">角色 + 任务 + 给谁看<br>→ \"先问我10个关键问题\"</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 5个追问方向话术</div><div class=\"hcard-body\">找薄弱点 · 抓重点 · 预判挑战<br>换角度 · 举反例</div></div>\n</div>"},
+  {id:23,type:"chapter",ch:"第三节",html:"<div class=\"ch-label\">第三节</div>\n<div class=\"ch-title\">让AI自己<span class=\"acc\">挑毛病</span></div>\n<div class=\"ch-line\"></div>\n<div class=\"ch-sub\">六板斧之「红蓝对抗」+「逻辑溯源」 · 17min</div>"},
+  {id:24,type:"content",ch:"第三节",html:"<div class=\"ct-title\">自己写的东西，自己看<span class=\"acc\">永远觉得好</span></div>\n<ul class=\"bullet-list\">\n<li>认知盲区：你写的东西你自己挑不出毛病</li>\n<li>以前找同事帮忙看 → 忙、碍面子<span class=\"wh\">不好意思说太狠</span></li>\n<li>现在有个<span class=\"acc\">不留面子、不用请咖啡、随时待命</span>的审稿人</li>\n</ul>"},
+  {id:25,type:"content",ch:"第三节",html:"<div class=\"ct-title\"><span class=\"acc\">红蓝对抗</span>：让AI扮演你的对手</div>\n<div class=\"code-block\">你现在扮演一个<span class=\"acc\">【刻薄的角色】</span>，\n对刚才这份【内容】进行最严苛的审查。找出：\n1. 逻辑漏洞（哪里自相矛盾或论据不足）\n2. 遗漏（哪些关键问题没有覆盖到）\n3. 如果你是【决策者/客户/竞争对手】，\n   你会怎么攻击这份方案\n\n<span class=\"acc\">不用客气，越狠越好。</span></div>"},
+  {id:26,type:"table",ch:"第三节",html:"<div class=\"ct-title\">不同场景，让AI<span class=\"acc\">扮演谁</span>？</div>\n<table class=\"slide-table\">\n<tr><th>你的场景</th><th>让AI扮演</th></tr>\n<tr><td>给领导的工作计划</td><td class=\"wh\">挑剔的部门总监</td></tr>\n<tr><td>给客户的提案</td><td class=\"wh\">竞争对手的销售总监</td></tr>\n<tr><td>内部制度文件</td><td class=\"wh\">严格的法务顾问</td></tr>\n<tr><td>技术方案</td><td class=\"wh\">10年经验的架构师</td></tr>\n<tr><td>市场推广方案</td><td class=\"wh\">刻薄的CMO</td></tr>\n</table>"},
+  {id:27,type:"content",ch:"第三节",html:"<div class=\"ct-title\"><span class=\"acc\">逻辑溯源</span>：追问\"你凭什么这么说\"</div>\n<ul class=\"bullet-list\">\n<li><span class=\"wh\">话术1（要出处）</span>：\"你说这个数据是XX，原始来源是什么？找不到就说<span class=\"acc\">'这是推测'</span>\"</li>\n<li><span class=\"wh\">话术2（要逻辑）</span>：\"你这个建议的底层逻辑是什么？换一个前提条件，结论还成立吗？\"</li>\n<li><span class=\"wh\">话术3（要反例）</span>：\"有没有跟你结论<span class=\"acc\">相反</span>的证据？你怎么解释这个矛盾？\"</li>\n</ul>"},
+  {id:28,type:"content",ch:"第三节",html:"<div class=\"ct-title\">实战：季度工作计划审查</div>\n<div class=\"card-grid-2x2\">\n<div class=\"hcard\"><div class=\"hcard-title\">Step 1 · 生成</div><div class=\"hcard-body\">反向补全生成计划初稿<br><span style=\"color:var(--dim)\">（第二节学的）</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">Step 2 · 对抗</div><div class=\"hcard-body\">AI扮演挑剔总监挑刺<br><span class=\"acc\">找出≥3个严重问题</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">Step 3 · 修改</div><div class=\"hcard-body\"><span class=\"wh\">你判断</span>哪些是真问题<br>哪些是过度担忧</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">Step 4 · 溯源</div><div class=\"hcard-body\">追问计划中的数据出处<br>不确定的标注\"推测\"</div></div>\n</div>"},
+  {id:29,type:"content",ch:"第三节",html:"<div class=\"ct-title\">脱敏案例：调研报告<span class=\"acc\">溯源检查</span></div>\n<div class=\"emphasis-box\">\n<div class=\"box-label\">脱敏案例</div>\nAI在短时间内汇总大量公开信息，生成了一份结构化行业报告，外观看起来很专业。<br><br>\n人工溯源发现：部分关键数据的来源链接无法访问，原文也无法支持报告中的表述。<br><br>\n删除或修正这些内容之后，报告才具备进一步使用的基础。\n</div>\n<div class=\"slide-punchline\">红蓝对抗找“<span class=\"acc\">哪里可能有问题</span>”，溯源确认“问题是真是假”</div>"},
+  {id:30,type:"content",ch:"第三节",html:"<div class=\"ct-title\">⚠️ 三个坑别踩</div>\n<ul class=\"bullet-list\">\n<li><span class=\"wh\">别让AI既当球员又当裁判</span> —— 开<span class=\"acc\">新对话</span>来做红蓝对抗，或换一个AI</li>\n<li><span class=\"wh\">别把AI的\"挑刺\"当圣旨</span> —— AI可能过度挑剔，你需要<span class=\"acc\">判断</span>哪些值得改</li>\n<li><span class=\"wh\">AI说\"据XX研究\"但不给链接</span> —— <span class=\"acc\">高度警惕</span>，很可能是编的</li>\n</ul>"},
+  {id:31,type:"content",ch:"第三节",html:"<div class=\"ct-title\">本节你拿走<span class=\"acc\">两样东西</span></div>\n<div class=\"card-row\">\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 红蓝对抗Prompt模板</div><div class=\"hcard-body\">+ 角色选择参考表<br>让AI扮演对手找漏洞</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 逻辑溯源三句话术</div><div class=\"hcard-body\">要出处 · 要逻辑 · 要反例<br>对付AI编数据的武器</div></div>\n</div>"},
+  {id:32,type:"chapter",ch:"第四节",html:"<div class=\"ch-label\">第四节</div>\n<div class=\"ch-title\"><span class=\"acc\">Deep Search</span>：让AI帮你查资料不翻车</div>\n<div class=\"ch-line\"></div>\n<div class=\"ch-sub\">联网搜索 + 溯源验证 · 16min</div>"},
+  {id:33,type:"content",ch:"第四节",html:"<div class=\"ct-title\">AI调研报告的<span class=\"acc\">\"专业幻觉\"</span></div>\n<ul class=\"bullet-list\">\n<li>看起来结构化、有数据、有来源 → <span class=\"wh\">但数据可能是编的</span></li>\n<li>搜索引擎给你10个链接让你自己看<br>Deep Search帮你看完、总结好、<span class=\"acc\">结构化呈现</span></li>\n<li>比\"明显瞎说\"更危险的是<span class=\"acc\">\"看起来像真的\"</span></li>\n</ul>"},
+  {id:34,type:"content",ch:"第四节",html:"<div class=\"ct-title\">Deep Search <span class=\"acc\">调研Prompt</span></div>\n<div class=\"code-block\">请帮我做一份关于<span class=\"acc\">【调研主题】</span>的深度调研报告：\n1. 【维度1：市场规模和增长趋势】\n2. 【维度2：主要玩家和竞争格局】\n3. 【维度3：技术发展方向】\n4. 【维度4：与我们业务的关联】\n\n<span class=\"acc\">要求：</span>\n- 每条关键数据标注原始来源\n- 无法确认的标注\"⚠️ 未确认\"\n- 区分\"事实\"和\"分析推测\"\n- 信息截止时间注明</div>"},
+  {id:35,type:"content",ch:"第四节",html:"<div class=\"ct-title\">溯源验证<span class=\"acc\">三步法</span></div>\n<div class=\"card-row\">\n<div class=\"hcard\"><div class=\"hcard-title\">第一步：要出处</div><div class=\"hcard-body\">每条关键数据有来源吗？<br>没标的 → <span class=\"acc\">追问补上</span><br>\"未确认\"的 → 单独标出</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">第二步：点开看</div><div class=\"hcard-body\">抽查≥3个链接<br>能打开吗？<br>原文和AI表述<span class=\"acc\">一致吗</span>？</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">第三步：交叉确认</div><div class=\"hcard-body\">最重要的2-3个数据<br>找<span class=\"acc\">第二个独立来源</span><br>注意口径差异</div></div>\n</div>"},
+  {id:36,type:"content",ch:"第四节",html:"<div class=\"ct-title\">实战：竞品分析调研</div>\n<div class=\"card-grid-2x2\">\n<div class=\"hcard\"><div class=\"hcard-title\">Step 1 · 搜索</div><div class=\"hcard-body\">Deep Search Prompt出报告<br><span style=\"color:var(--dim)\">短时间汇总大量公开信息</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">Step 2 · 要出处</div><div class=\"hcard-body\">追问数据来源<br><span class=\"acc\">没来源的标注</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">Step 3 · 点开看</div><div class=\"hcard-body\">抽查关键链接<br><span class=\"acc\">打不开=不可信</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">Step 4 · 交叉确认</div><div class=\"hcard-body\">核心数据找第二来源<br>修正后才能交领导</div></div>\n</div>"},
+  {id:37,type:"content",ch:"第四节",html:"<div class=\"ct-title\">⚠️ 四个坑别踩</div>\n<ul class=\"bullet-list\">\n<li><span class=\"wh\">别把AI调研报告直接交领导</span> —— 上面有<span class=\"acc\">你的名字</span>，不是AI的</li>\n<li><span class=\"wh\">别只用一个AI工具</span> —— 两个AI分别搜，差异大的<span class=\"acc\">重点验证</span></li>\n<li><span class=\"wh\">别忽略AI说\"未确认\"的</span> —— AI自己都说不确定，<span class=\"acc\">大概率有问题</span></li>\n<li><span class=\"wh\">注意时效性</span> —— 追问：\"这个数据的<span class=\"acc\">更新时间</span>是什么时候？\"</li>\n</ul>"},
+  {id:38,type:"content",ch:"第四节",html:"<div class=\"ct-title\">本节你拿走<span class=\"acc\">两样东西</span></div>\n<div class=\"card-row\">\n<div class=\"hcard\"><div class=\"hcard-title\">✅ Deep Search调研Prompt</div><div class=\"hcard-body\">维度+来源要求+未确认标注<br>让AI自己标出不确定的信息</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 溯源验证三步检查清单</div><div class=\"hcard-body\">要出处 → 点开看 → 交叉确认<br>做完才能交领导</div></div>\n</div>"},
+  {id:39,type:"chapter",ch:"第五节",html:"<div class=\"ch-label\">第五节</div>\n<div class=\"ch-title\">实战：会议纪要<span class=\"acc\">全流程AI化</span></div>\n<div class=\"ch-line\"></div>\n<div class=\"ch-sub\">一个场景串联前面所有方法 · 18min</div>"},
+  {id:40,type:"content",ch:"第五节",html:"<div class=\"ct-title\">开会最痛的<span class=\"acc\">不是开会</span></div>\n<ul class=\"bullet-list\">\n<li>花1-2小时手写纪要，写完发现<span class=\"wh\">记漏了关键决议</span></li>\n<li>待办事项\"说了但没人记\"，下次开会又吵一遍</li>\n<li>你整理了漂亮的纪要，发出去<span class=\"acc\">没人看</span></li>\n</ul>\n<div class=\"slide-punchline\">这个场景同时用到 <span style=\"color:var(--accent)\">反向补全 + 红蓝对抗 + 溯源</span></div>"},
+  {id:41,type:"content",ch:"第五节",html:"<div class=\"ct-title\">会议<span class=\"acc\">三段</span>AI化</div>\n<div class=\"card-row\">\n<div class=\"hcard\"><div class=\"hcard-title\">📋 会前</div><div class=\"hcard-body\">AI生成会议通知 + 议程<br><span class=\"acc\">🟢 绿色通道</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">🎙️ 会中</div><div class=\"hcard-body\">录音工具全程录<br>关键时刻做标记</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">📝 会后</div><div class=\"hcard-body\">录音转文字 → AI整理纪要<br>→ AI提取待办<br><span class=\"acc\">🟡 黄色通道</span></div></div>\n</div>"},
+  {id:42,type:"content",ch:"第五节",html:"<div class=\"ct-title\">Step 1 会前：生成会议通知 <span class=\"acc\">🟢</span></div>\n<div class=\"code-block\">请帮我生成一份会议通知：\n- 会议主题：<span class=\"acc\">【主题】</span>\n- 时间：<span class=\"acc\">【日期+时间】</span>\n- 地点：<span class=\"acc\">【会议室/线上链接】</span>\n- 参会人：<span class=\"acc\">【名单】</span>\n- 需要各部门提前准备的材料：<span class=\"acc\">【具体要求】</span>\n\n格式要求：简洁明了，重点加粗，一屏能看完。\n最后加一句\"请各位于【截止时间】前确认参会\"。</div>\n<div class=\"slide-punchline\">🟢 绿色通道——生成后<span style=\"color:var(--accent)\">扫一眼直接发</span></div>"},
+  {id:43,type:"content",ch:"第五节",html:"<div class=\"ct-title\">Step 2 会中：<span class=\"acc\">录音</span>+关键标记</div>\n<ul class=\"bullet-list\">\n<li>工具推荐：<span class=\"wh\">讯飞听见 / 飞书妙记 / 通义听悟</span></li>\n<li>全程录音，<span class=\"acc\">不用手忙脚乱记笔记</span></li>\n<li>关键时刻做个标记：手机备忘录记<span class=\"wh\">\"15:03 决定了XX\"</span></li>\n</ul>"},
+  {id:44,type:"content",ch:"第五节",html:"<div class=\"ct-title\">Step 3 会后：反向补全整理纪要 <span class=\"acc\">🟡</span></div>\n<div class=\"code-block\">这是今天会议的录音转文字稿<span class=\"acc\">【附文字稿】</span>。\n在你整理纪要之前，先了解背景：\n- 会议目的：<span class=\"acc\">【决策/头脑风暴/进度同步】</span>\n- 决策者：<span class=\"acc\">【姓名+职位】</span>\n- 上次遗留待办：<span class=\"acc\">【有/无】</span>\n\n请按以下结构整理：\n1. 会议基本信息\n2. 议题与讨论要点（概要，不逐字记录）\n3. <span class=\"acc\">关键决议</span>（最重要的部分）\n4. <span class=\"acc\">待办事项清单</span>：[事项]/[负责人]/[截止日期]\n5. 未决事项</div>"},
+  {id:45,type:"content",ch:"第五节",html:"<div class=\"ct-title\">Step 4：<span class=\"acc\">红蓝对抗</span>检查纪要</div>\n<div class=\"code-block\">你现在扮演这次会议的主持人，检查纪要：\n1. 有没有录音里讨论了但纪要<span class=\"acc\">没写</span>的议题？\n2. 待办事项的负责人和截止时间<span class=\"acc\">都明确了</span>吗？\n3. 有没有把\"随口一说\"误记为<span class=\"acc\">\"正式决议\"</span>？\n4. 关键数字跟录音原文<span class=\"acc\">一致</span>吗？</div>"},
+  {id:46,type:"content",ch:"第五节",html:"<div class=\"ct-title\">Step 5：<span class=\"acc\">SOP封装</span>——固化为可复用流程</div>\n<div class=\"emphasis-box\">\n<div style=\"color:var(--accent);font-size:clamp(.85rem,1.2vw,1rem);font-weight:bold;margin-bottom:.4rem\">六板斧第四招预告</div>\n把刚才的流程封装成标准SOP：<br>\n<span class=\"wh\">输入</span>：录音文字稿 + 会议背景<br>\n<span class=\"wh\">流程</span>：反向补全→按模板整理→红蓝对抗→人工确认<br>\n<span class=\"wh\">输出</span>：标准会议纪要<br><br>\n以后每次开完会，<span class=\"acc\">直接套这个SOP</span>。\n</div>"},
+  {id:47,type:"table",ch:"第五节",html:"<div class=\"ct-title\">效果对比 <span class=\"dim\">（教学示例）</span></div>\n<table class=\"slide-table\">\n<tr><th>工作</th><th>传统方式</th><th>AI协作后</th><th>变化</th></tr>\n<tr><td class=\"wh\">整理会议纪要</td><td>人工整理全文</td><td>AI初稿 + 人工审核</td><td><span class=\"acc\">明显提速</span></td></tr>\n<tr><td class=\"wh\">待办跟进</td><td>依赖个人记录</td><td>自动提取 + 人工确认</td><td>减少遗漏</td></tr>\n<tr><td class=\"wh\">撰写会议通知</td><td>从零起草</td><td>按模板快速生成</td><td><span class=\"acc\">节省时间</span></td></tr>\n</table>\n<div class=\"slide-punchline\">示例只说明协作方向，实际效果取决于任务复杂度、材料质量和审核流程</div>"},
+  {id:48,type:"content",ch:"第五节",html:"<div class=\"ct-title\">本节你拿走<span class=\"acc\">四样东西</span></div>\n<div class=\"card-grid-2x2\">\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 会议通知Prompt</div><div class=\"hcard-body\">🟢 绿色通道直接用</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 纪要整理Prompt</div><div class=\"hcard-body\">🟡 黄色通道审一遍</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 纪要检查Prompt</div><div class=\"hcard-body\">红蓝对抗版</div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">✅ 全流程SOP</div><div class=\"hcard-body\">会前→会中→会后八步</div></div>\n</div>"},
+  {id:49,type:"chapter",ch:"第六节",html:"<div class=\"ch-label\">第六节</div>\n<div class=\"ch-title\">把方法<span class=\"acc\">留住</span></div>\n<div class=\"ch-line\"></div>\n<div class=\"ch-sub\">三色通道 + 三沉淀 + 行动计划 · 14min</div>"},
+  {id:50,type:"content",ch:"第六节",html:"<div class=\"ct-title\"><span class=\"acc\">三色通道</span>：AI的输出能不能直接用？</div>\n<table class=\"slide-table\">\n<tr><th>通道</th><th>判断标准</th><th>怎么处理</th><th>典型场景</th></tr>\n<tr><td><span class=\"acc\">🟢 直接用</span></td><td>出错成本低</td><td>AI出什么你用什么</td><td>内部草稿、头脑风暴、通知</td></tr>\n<tr><td><span class=\"acc\">🟡 审一遍</span></td><td>对外输出或涉及判断</td><td>AI出初稿，你过一遍</td><td>对外邮件、报告、纪要</td></tr>\n<tr><td><span class=\"acc\">🔴 逐字查</span></td><td>涉及钱、法律、承诺</td><td>每个字逐一验证</td><td>财务数据、合同、报价</td></tr>\n</table>"},
+  {id:51,type:"quote",ch:"第六节",html:"<div class=\"qt-text\">\"如果这个东西<span class=\"acc\">错了</span>，最坏后果是什么？\"</div>\n<div class=\"qt-line\"></div>\n<div class=\"qt-sub\">后果不大 → 🟢 &nbsp;&nbsp;|&nbsp;&nbsp; 后果需解释 → 🟡 &nbsp;&nbsp;|&nbsp;&nbsp; 赔钱丢客户吃官司 → 🔴</div>"},
+  {id:52,type:"content",ch:"第六节",html:"<div class=\"ct-title\"><span class=\"acc\">三沉淀</span>：让每次经验变成资产</div>\n<div class=\"card-row\">\n<div class=\"hcard\"><div class=\"hcard-title\">沉淀Prompt模板</div><div class=\"hcard-body\">调教好的、效果好的Prompt<br><span class=\"acc\">按场景分类存</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">沉淀工作流程</div><div class=\"hcard-body\">人+AI协作的完整步骤<br><span class=\"acc\">固化成SOP</span></div></div>\n<div class=\"hcard\"><div class=\"hcard-title\">沉淀审核清单</div><div class=\"hcard-body\">踩过的坑<br><span class=\"acc\">固化成检查项</span></div></div>\n</div>"},
+  {id:53,type:"content",ch:"第六节",html:"<div class=\"ct-title\"><span class=\"acc\">复利效应</span></div>\n<ul class=\"bullet-list\">\n<li>第1次做竞品分析：从零开始，花<span class=\"wh\">3小时</span></li>\n<li>第2次：调用上次的Prompt+SOP，花<span class=\"wh\">1小时</span></li>\n<li>第3次：模板已经很成熟，花<span class=\"acc\">30分钟</span></li>\n</ul>\n<div class=\"slide-punchline\">你的竞争对手每次从零开始，你每次站在<span style=\"color:var(--accent)\">上次的终点</span></div>"},
+  {id:54,type:"quote",ch:"第六节",html:"<div class=\"qt-text\">用完就扔，是AI<span class=\"acc\">最大的浪费</span></div>\n<div class=\"qt-line\"></div>\n<div class=\"qt-sub\">工具半年换一轮，沉淀下来的Prompt模板和SOP竞争对手抄不走</div>"},
+  {id:55,type:"table",ch:"第六节",html:"<div class=\"ct-title\">六板斧<span class=\"acc\">全貌</span></div>\n<table class=\"slide-table\">\n<tr><th colspan=\"2\">今天学了3招</th></tr>\n<tr><td class=\"wh\">反向补全</td><td>让AI先问你，把模糊需求变清晰</td></tr>\n<tr><td class=\"wh\">红蓝对抗</td><td>让AI扮演对手，找你的漏洞</td></tr>\n<tr><td class=\"wh\">逻辑溯源</td><td>追问AI\"你凭什么这么说\"</td></tr>\n<tr><th colspan=\"2\">完整课还有3招</th></tr>\n<tr><td class=\"wh\">SOP封装</td><td>把有效流程固化成可复用模板 <span style=\"color:var(--dim)\">（第5节已用过）</span></td></tr>\n<tr><td class=\"wh\">极限施压</td><td>\"如果预算砍半/时间只有一天，怎么办\"</td></tr>\n<tr><td class=\"wh\">影子内阁</td><td>让AI同时扮演多个角色，从不同视角审方案</td></tr>\n</table>"},
+  {id:56,type:"table",ch:"第六节",html:"<div class=\"ct-title\">行动计划：<span class=\"acc\">五个里程碑</span></div>\n<table class=\"slide-table\">\n<tr><th>里程碑</th><th>行动</th><th>完成标志</th><th>耗时</th></tr>\n<tr><td class=\"wh\">M1</td><td>第一次反向补全</td><td>输出明显比\"直接问\"好</td><td>30min</td></tr>\n<tr><td class=\"wh\">M2</td><td>第一次红蓝对抗</td><td>AI找出≥1个你没发现的问题</td><td>1h</td></tr>\n<tr><td class=\"wh\">M3</td><td>第一次溯源验证</td><td>抽查3个数据来源</td><td>1-2h</td></tr>\n<tr><td class=\"wh\">M4</td><td>第一个完整SOP</td><td>下次同类工作时间缩短50%</td><td>2h</td></tr>\n<tr><td class=\"wh\">M5</td><td>建立个人Prompt库</td><td>≥5个模板，按场景分类</td><td>1h</td></tr>\n</table>"},
+  {id:57,type:"table",ch:"第六节",html:"<div class=\"ct-title\"><span class=\"acc\">6433</span> 方法论完整速查</div>\n<table class=\"slide-table\">\n<tr><th>代号</th><th>名称</th><th>内容</th></tr>\n<tr><td class=\"acc\">6</td><td class=\"wh\">六板斧</td><td>反向补全 · 红蓝对抗 · 逻辑溯源 · SOP封装 · 极限施压 · 影子内阁</td></tr>\n<tr><td class=\"acc\">4</td><td class=\"wh\">四维边界</td><td>概率≠真理 · AI没有签字权 · 读不懂空气 · 优化\"怎么做\"你定义\"做什么\"</td></tr>\n<tr><td class=\"acc\">3</td><td class=\"wh\">三色通道</td><td>🟢 直接用 · 🟡 审一遍 · 🔴 逐字查</td></tr>\n<tr><td class=\"acc\">3</td><td class=\"wh\">三沉淀</td><td>沉淀Prompt模板 · 沉淀工作流程 · 沉淀审核清单</td></tr>\n</table>"},
+  {id:58,type:"content",ch:"第六节",html:"<div class=\"ct-title\">带走这几句话</div>\n<ul class=\"bullet-list\">\n<li><span class=\"acc\">好答案不是问出来的，是追出来的</span></li>\n<li>AI没有签字权。出了错，锅是你的，不是模型的</li>\n<li><span class=\"wh\">重要任务不要直接接受第一轮回复</span></li>\n<li>AI读不懂空气。客户说\"考虑考虑\"什么意思，只有你知道</li>\n<li>工具半年换一轮，沉淀下来的SOP<span class=\"acc\">竞争对手抄不走</span></li>\n</ul>"},
+  {id:59,type:"cover",ch:"结束",html:"<div class=\"cover-title\">🚽 马桶上的<span class=\"acc\">AI课</span></div>\n<div class=\"cover-sub\">职场AI协作入门精华版 · 完</div>\n<div class=\"cover-meta\">\n作者：黄晨征 · 上海微迪加信息技术有限公司<br>\n公众号：坐在马桶仰望AI · huangchenzheng@weidijia.cn<br>\n仅限个人免费学习，禁止商业使用\n</div>"}
+];
+let current = 0;
+const inner = document.querySelector('.slide-inner');
+const pageNum = document.querySelector('.page-num');
+
+function renderSlide(index) {
+  current = Math.max(0, Math.min(slides.length - 1, index));
+  inner.classList.add('fade');
+  window.setTimeout(() => {
+    inner.innerHTML = slides[current].html;
+    pageNum.textContent = `${current + 1} / ${slides.length}`;
+    inner.scrollTop = 0;
+    inner.classList.remove('fade');
+  }, 90);
+}
+
+function go(delta) {
+  renderSlide(current + delta);
+}
+
+async function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    await document.documentElement.requestFullscreen?.();
+  } else {
+    await document.exitFullscreen?.();
+  }
+}
+
+document.getElementById('prev').addEventListener('click', () => go(-1));
+document.getElementById('next').addEventListener('click', () => go(1));
+document.getElementById('fullscreen').addEventListener('click', toggleFullscreen);
+document.addEventListener('keydown', (event) => {
+  if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(event.key)) {
+    event.preventDefault();
+    go(1);
+  }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) {
+    event.preventDefault();
+    go(-1);
+  }
+  if (event.key.toLowerCase() === 'f') toggleFullscreen();
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', (event) => {
+  touchStartX = event.changedTouches[0].clientX;
+}, {passive:true});
+document.addEventListener('touchend', (event) => {
+  const delta = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(delta) >= 50) go(delta < 0 ? 1 : -1);
+}, {passive:true});
+
+renderSlide(0);
+</script>
+</body>
+</html>
