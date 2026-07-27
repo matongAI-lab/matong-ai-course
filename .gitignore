@@ -1,0 +1,16 @@
+# Isolated implementation worktrees
+.worktrees/
+
+# Private course sources and presenter assets
+presenter-*.html
+*提词稿*
+*讲稿*
+*speaker-notes*
+*teleprompter*
+
+# Local and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp
